@@ -22,6 +22,9 @@ export { TeamScoresApi } from './endpoints/teamscores';
 export { ContestsApi } from './endpoints/contests';
 export { RawDataApi } from './endpoints/rawdata';
 export { AgeGroupsApi, type AgeGroup } from './endpoints/agegroups';
+export { FileApi } from './endpoints/file';
+export { SettingsApi } from './endpoints/settings';
+export { RawDataRulesApi, type RawDataRule } from './endpoints/rawdatarules';
 export { MyRaceResultApi, flattenListRows, MyRaceResultError } from './my-raceresult';
 export type {
   FlatListRow,

@@ -12,6 +12,9 @@ import { SimpleApi } from './simpleapi';
 import { WebHooksApi } from './webhooks';
 import { RankingsApi } from './rankings';
 import { TeamScoresApi } from './teamscores';
+import { FileApi } from './file';
+import { SettingsApi } from './settings';
+import { RawDataRulesApi } from './rawdatarules';
 
 export class EventApi {
   private _data: DataApi;
@@ -24,6 +27,9 @@ export class EventApi {
   private _webhooks: WebHooksApi;
   private _rankings: RankingsApi;
   private _teamScores: TeamScoresApi;
+  private _file: FileApi;
+  private _settings: SettingsApi;
+  private _rawDataRules: RawDataRulesApi;
 
   constructor(
     private eventId: string,
@@ -39,6 +45,9 @@ export class EventApi {
     this._webhooks = new WebHooksApi(this);
     this._rankings = new RankingsApi(this);
     this._teamScores = new TeamScoresApi(this);
+    this._file = new FileApi(this);
+    this._settings = new SettingsApi(this);
+    this._rawDataRules = new RawDataRulesApi(this);
   }
 
   /**
@@ -123,6 +132,27 @@ export class EventApi {
    */
   teamScores(): TeamScoresApi {
     return this._teamScores;
+  }
+
+  /**
+   * Get file counters
+   */
+  file(): FileApi {
+    return this._file;
+  }
+
+  /**
+   * Get event settings
+   */
+  settings(): SettingsApi {
+    return this._settings;
+  }
+
+  /**
+   * Get raw data rules
+   */
+  rawDataRules(): RawDataRulesApi {
+    return this._rawDataRules;
   }
 
   /**
