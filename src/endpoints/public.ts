@@ -84,8 +84,28 @@ export class PublicApi {
   /**
    * Create a new event
    */
-  async createEvent(eventData: any): Promise<string> {
-    return this.api.post('', 'createevent', undefined, eventData);
+  async createEvent(eventData: {
+    name: string;
+    date: Date | string;
+    country?: number;
+    copyOf?: number;
+    copyMode?: number;
+    templateID?: number;
+    mode?: number;
+    laps?: number;
+  }): Promise<string> {
+    const { name, date, country = 840, copyOf = 0, copyMode = 0, templateID = 0, mode = 0, laps = 0 } = eventData;
+    const id = await this.api.get('', 'public/createevent', {
+      name,
+      date: date instanceof Date ? date.toISOString() : date,
+      country,
+      copyOf,
+      copymode: copyMode,
+      templateID,
+      mode,
+      laps,
+    });
+    return String(id);
   }
 
   /**

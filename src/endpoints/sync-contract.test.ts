@@ -1,5 +1,7 @@
 import { DataApi } from './data';
 import { FileApi } from './file';
+import { ParticipantsApi } from './participants';
+import { PublicApi } from './public';
 import { RankingsApi } from './rankings';
 import { RawDataRulesApi } from './rawdatarules';
 import { ResultsApi } from './results';
@@ -8,7 +10,7 @@ import { TeamScoresApi } from './teamscores';
 import { WebHooksApi } from './webhooks';
 import { EventApi } from './event';
 
-describe('live sync read contracts', () => {
+describe('RaceResult endpoint contracts', () => {
   const recording = (response?: unknown) => {
     const calls: unknown[][] = [];
     return {
@@ -23,6 +25,28 @@ describe('live sync read contracts', () => {
       }),
     };
   };
+
+  it.each([false, true])('creates blanks with skipExcluded=%s', async skipExcluded => {
+    const eventApi = recording();
+    await new ParticipantsApi(eventApi).createBlanks(10, 20, 3, skipExcluded);
+    expect(eventApi.calls).toEqual([
+      ['get', 'part/createblanks', { from: 10, to: 20, contest: 3, skipExcluded }],
+    ]);
+    expect(eventApi.calls.map(call => call[1])).not.toContain('part/clearbankinformation');
+  });
+
+  it.each([undefined, 2])('creates an event with copyMode=%s', async copyMode => {
+    const api = { get: jest.fn().mockResolvedValue(123) };
+    const date = new Date('2026-01-01T12:00:00Z');
+    const options = { name: 'Test', date, country: 756, copyOf: 8, templateID: 7, mode: 4, laps: 3 };
+    const result = await new PublicApi(api).createEvent(
+      copyMode === undefined ? options : { ...options, copyMode }
+    );
+    expect(result).toBe('123');
+    expect(api.get.mock.calls).toEqual([
+      ['', 'public/createevent', { ...options, date: date.toISOString(), copymode: copyMode ?? 0 }],
+    ]);
+  });
 
   it('reads settings with name or names', async () => {
     const eventApi = recording({ EventName: 'Janteloppet', EventDate: '2026-01-01' });

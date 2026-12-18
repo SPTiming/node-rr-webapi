@@ -141,7 +141,7 @@ export class ParticipantsApi {
    * Create blank participants
    */
   async createBlanks(from: number, to: number, contest: number, skipExcluded: boolean = false): Promise<void> {
-    await this.eventApi.get('part/clearbankinformation', {
+    await this.eventApi.get('part/createblanks', {
       from,
       to,
       contest,
